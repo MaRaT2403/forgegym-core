@@ -1,0 +1,833 @@
+/*
+ * Apple iOS 26 Liquid Glass (Glisse 1.0) — ForgeGym-Only Visual Layer v3
+ * Strict concentric geometry, unified glass language across all screens,
+ * explicit Dark/Light Glisse token sync, zero overflow from 320px to desktop.
+ */
+
+/* ---- GLISSE DARK THEME SYNC (ForgeGym defaults to dark even when OS is light) ---- */
+:root[data-liquid-glass] {
+  --lg-foreground: rgb(255 255 255);
+  --lg-muted: rgb(235 235 245 / 0.62);
+  --lg-glass: rgb(32 35 42 / 0.64);
+  --lg-sidebar-glass: rgb(19 19 19 / 0.62);
+  --lg-glass-active: rgb(58 62 72 / 0.68);
+  --lg-glass-clear: rgb(255 255 255 / 0.10);
+  --lg-glass-clear-active: rgb(255 255 255 / 0.22);
+  --lg-field-glass: rgb(42 46 56 / 0.62);
+  --lg-field-glass-active: rgb(62 67 80 / 0.66);
+  --lg-field-saturate: 1.8;
+  --lg-field-gain: 1.08;
+  --lg-field-shine: 0.24;
+  --lg-field-outline: rgb(255 255 255 / 0.10);
+  --lg-field-shade: rgb(0 0 0 / 0.24);
+  --lg-field-inner: transparent;
+  --lg-edge: rgb(255 255 255 / 0.11);
+  --lg-drop: rgb(0 0 0 / 0.28);
+  --lg-selection: rgb(255 255 255 / 0.14);
+  --lg-tab-selection: transparent;
+  --lg-tab-well: rgb(255 255 255 / 0.11);
+  --lg-tab-vivid: #fff 14%;
+  --lg-lens: rgb(255 255 255 / 0.08);
+  --lg-lens-drop: transparent;
+  --lg-segment-track: rgb(255 255 255 / 0.06);
+  --lg-segment-thumb: rgb(255 255 255 / 0.18);
+  --lg-segment-label: rgb(255 255 255);
+  --lg-segment-lens: transparent;
+  --lg-surface: rgb(28 30 36 / 0.88);
+  --lg-surface-edge: rgb(255 255 255 / 0.13);
+  --lg-shadow: rgb(0 0 0 / 0.38);
+  --lg-highlight: rgb(235 235 245 / 0.13);
+  --lg-hover: rgb(255 255 255 / 0.10);
+  --lg-separator: rgb(235 235 245 / 0.14);
+  --lg-track: rgb(235 235 245 / 0.24);
+  --lg-rail: rgb(255 255 255 / 0.10);
+  --lg-within: rgb(255 255 255 / 0.09);
+  --lg-within-active: rgb(255 255 255 / 0.17);
+  --lg-fill: #c9ff3d;
+  --lg-on: #c9ff3d;
+  --lg-destructive: #ff6b55;
+  --lg-ring: rgb(255 255 255 / 0.5);
+  --lg-lens-shine: 1;
+  --lg-blur: 22px;
+  --lg-rim-shine: 0.42;
+  --lg-glass-dispersion: 0.42;
+  --lg-press-stretch: normal;
+
+  /* Unified ForgeGym Liquid Glass Surface Tokens */
+  --fg-glass-surface: rgba(29, 32, 39, 0.58);
+  --fg-glass-surface-strong: rgba(20, 23, 29, 0.84);
+  --fg-glass-surface-inset: rgba(255, 255, 255, 0.06);
+  --fg-glass-active-pill: rgba(255, 255, 255, 0.15);
+  --fg-glass-stroke: rgba(255, 255, 255, 0.105);
+  --fg-glass-divider: rgba(255, 255, 255, 0.075);
+  --fg-glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.17), inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+  --fg-glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  --fg-glass-r: 20px;
+  --fg-glass-r-md: 16px;
+  --fg-glass-r-sm: 12px;
+}
+
+/* Variant: Clear Crystal */
+:root[data-liquid-glass="clear"] {
+  --lg-blur: 14px;
+  --lg-rim-shine: 0.62;
+  --lg-glass-dispersion: 0.65;
+  --lg-field-glass: rgb(255 255 255 / 0.08);
+  --fg-glass-surface: rgba(255, 255, 255, 0.065);
+  --fg-glass-surface-strong: rgba(18, 21, 27, 0.62);
+  --fg-glass-stroke: rgba(255, 255, 255, 0.17);
+  --fg-glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Variant: Lime Tinted */
+:root[data-liquid-glass="tinted"] {
+  --lg-blur: 22px;
+  --lg-rim-shine: 0.50;
+  --lg-glass-dispersion: 0.48;
+  --lg-field-glass: rgb(36 44 26 / 0.62);
+  --fg-glass-surface: rgba(31, 39, 24, 0.56);
+  --fg-glass-surface-strong: rgba(21, 27, 17, 0.84);
+  --fg-glass-stroke: rgba(201, 255, 61, 0.19);
+  --fg-glass-divider: rgba(201, 255, 61, 0.10);
+  --fg-glass-specular: inset 0 1px 0 rgba(201, 255, 61, 0.24), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Variant: Obsidian Dark */
+:root[data-liquid-glass="dark"] {
+  --lg-blur: 26px;
+  --lg-rim-shine: 0.30;
+  --lg-glass-dispersion: 0.25;
+  --lg-field-glass: rgb(16 18 22 / 0.78);
+  --fg-glass-surface: rgba(15, 17, 21, 0.78);
+  --fg-glass-surface-strong: rgba(11, 13, 16, 0.92);
+  --fg-glass-stroke: rgba(255, 255, 255, 0.085);
+  --fg-glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.11), inset 0 -1px 0 rgba(0, 0, 0, 0.38);
+}
+
+/* Light theme parity */
+:root[data-theme="light"][data-liquid-glass] {
+  --lg-foreground: rgb(17 20 26 / 0.90);
+  --lg-muted: rgb(60 60 67 / 0.62);
+  --lg-glass: rgb(255 255 255 / 0.72);
+  --lg-field-glass: rgb(252 252 254 / 0.74);
+  --lg-edge: rgb(15 23 42 / 0.09);
+  --lg-drop: rgb(15 23 42 / 0.08);
+  --lg-tab-selection: rgb(15 23 42 / 0.08);
+  --lg-tab-well: transparent;
+  --lg-tab-vivid: #000 10%;
+  --lg-segment-track: rgb(15 23 42 / 0.07);
+  --lg-segment-thumb: rgb(255 255 255);
+  --lg-segment-label: rgb(17 20 26);
+  --lg-track: rgb(59 59 66 / 0.26);
+  --lg-fill: #426b10;
+  --lg-on: #426b10;
+  --lg-lens-shine: -1.5;
+  --lg-rim-shine: 0.30;
+  --fg-glass-surface: rgba(255, 255, 255, 0.74);
+  --fg-glass-surface-strong: rgba(255, 255, 255, 0.90);
+  --fg-glass-surface-inset: rgba(15, 23, 42, 0.045);
+  --fg-glass-active-pill: rgba(255, 255, 255, 0.95);
+  --fg-glass-stroke: rgba(15, 23, 42, 0.08);
+  --fg-glass-divider: rgba(15, 23, 42, 0.08);
+  --fg-glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+  --fg-glass-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"][data-liquid-glass] {
+    --lg-foreground: rgb(17 20 26 / 0.90);
+    --lg-muted: rgb(60 60 67 / 0.62);
+    --lg-glass: rgb(255 255 255 / 0.72);
+    --lg-field-glass: rgb(252 252 254 / 0.74);
+    --lg-edge: rgb(15 23 42 / 0.09);
+    --lg-drop: rgb(15 23 42 / 0.08);
+    --lg-tab-selection: rgb(15 23 42 / 0.08);
+    --lg-tab-well: transparent;
+    --lg-tab-vivid: #000 10%;
+    --lg-segment-track: rgb(15 23 42 / 0.07);
+    --lg-segment-thumb: rgb(255 255 255);
+    --lg-segment-label: rgb(17 20 26);
+    --lg-track: rgb(59 59 66 / 0.26);
+    --lg-fill: #426b10;
+    --lg-on: #426b10;
+    --lg-lens-shine: -1.5;
+    --lg-rim-shine: 0.30;
+    --fg-glass-surface: rgba(255, 255, 255, 0.74);
+    --fg-glass-surface-strong: rgba(255, 255, 255, 0.90);
+    --fg-glass-surface-inset: rgba(15, 23, 42, 0.045);
+    --fg-glass-active-pill: rgba(255, 255, 255, 0.95);
+    --fg-glass-stroke: rgba(15, 23, 42, 0.08);
+    --fg-glass-divider: rgba(15, 23, 42, 0.08);
+    --fg-glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+    --fg-glass-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+  }
+}
+
+/* ---- ATMOSPHERIC BACKDROP ---- */
+:root[data-liquid-glass] body {
+  background:
+    radial-gradient(520px 360px at 14% 4%, rgba(201, 255, 61, 0.09), transparent 62%),
+    radial-gradient(460px 400px at 92% 24%, rgba(89, 195, 255, 0.08), transparent 64%),
+    radial-gradient(480px 380px at 50% 96%, rgba(201, 255, 61, 0.06), transparent 66%),
+    #0e1014;
+  background-attachment: fixed;
+}
+
+:root[data-theme="light"][data-liquid-glass] body {
+  background:
+    radial-gradient(520px 380px at 12% 4%, rgba(164, 228, 52, 0.16), transparent 60%),
+    radial-gradient(480px 420px at 92% 26%, rgba(89, 195, 255, 0.14), transparent 62%),
+    #eef1f6;
+  background-attachment: fixed;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"][data-liquid-glass] body {
+    background:
+      radial-gradient(520px 380px at 12% 4%, rgba(164, 228, 52, 0.16), transparent 60%),
+      radial-gradient(480px 420px at 92% 26%, rgba(89, 195, 255, 0.14), transparent 62%),
+      #eef1f6;
+    background-attachment: fixed;
+  }
+}
+
+:root[data-liquid-glass] .app-shell {
+  padding-bottom: calc(114px + env(safe-area-inset-bottom));
+}
+
+:root[data-liquid-glass] .avatar {
+  background: var(--fg-glass-surface);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--fg-glass-stroke);
+  box-shadow: var(--fg-glass-specular);
+}
+
+/* ---- UNIFIED GLASS SURFACE ON ALL TOP-LEVEL CARDS (ZERO DOUBLE GLASS) ---- */
+:root[data-liquid-glass] :is(
+  .home-agenda,
+  .selected-template,
+  .weekly-workout-progress,
+  .template-row,
+  .template-empty,
+  .auto-plan-confirm,
+  .workout-summary,
+  .exercise-block,
+  .exercise-picker-trigger,
+  .history-search,
+  .history-calendar,
+  .history-card,
+  .pro-free-note,
+  .record-search,
+  .records-panel,
+  .weekly-progress-panel,
+  .analytics-summary,
+  .muscle-distribution-panel,
+  .muscle-map-card,
+  .measurement-summary > div,
+  .profile-card,
+  .tr-mode-switch,
+  .glass-entry,
+  .glass-glisse-card,
+  .subscription-profile,
+  .profile-menu,
+  .settings-section,
+  .nt-summary,
+  .nt-macro,
+  .nt-meal,
+  .nt-water,
+  .nt-setup,
+  .nt-day:not(.active),
+  .nt-icon-button,
+  .tr-client-card,
+  .tr-workout-card,
+  .tr-block,
+  .tr-card
+) {
+  background: var(--fg-glass-surface);
+  backdrop-filter: blur(var(--lg-blur)) saturate(185%);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(185%);
+  border: 1px solid var(--fg-glass-stroke);
+  box-shadow: var(--fg-glass-specular), var(--fg-glass-shadow);
+}
+
+/* ---- WORKOUT HOME ---- */
+:root[data-liquid-glass] .home-agenda {
+  border-radius: var(--fg-glass-r);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+:root[data-liquid-glass] .home-plan-color {
+  border-radius: 999px;
+}
+
+:root[data-liquid-glass] .home-repeat {
+  border-top-color: var(--fg-glass-divider);
+}
+
+:root[data-liquid-glass] .selected-template {
+  position: relative;
+  border-radius: var(--fg-glass-r);
+  border-left: 1px solid var(--fg-glass-stroke);
+  padding: 13px 14px 13px 20px;
+  margin-bottom: 14px;
+}
+
+:root[data-liquid-glass] .selected-template::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  bottom: 12px;
+  width: 3.5px;
+  border-radius: 999px;
+  background: var(--template-color, var(--lime));
+}
+
+:root[data-liquid-glass] .weekly-workout-progress {
+  border-radius: var(--fg-glass-r);
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+
+:root[data-liquid-glass] .weekly-workout-progress progress {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--fg-glass-surface-inset);
+}
+
+:root[data-liquid-glass] .template-list {
+  gap: 10px;
+}
+
+:root[data-liquid-glass] .template-row {
+  position: relative;
+  border-radius: var(--fg-glass-r);
+  border-left: 1px solid var(--fg-glass-stroke);
+  overflow: hidden;
+}
+
+:root[data-liquid-glass] .template-row::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 14px;
+  height: 36px;
+  width: 3.5px;
+  border-radius: 999px;
+  background: var(--template-color, var(--lime));
+  pointer-events: none;
+  z-index: 1;
+}
+
+:root[data-liquid-glass] .template-row.due-today {
+  border-color: color-mix(in srgb, var(--template-color) 42%, var(--fg-glass-stroke));
+}
+
+:root[data-liquid-glass] .template-start {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 13px 12px 13px 20px;
+}
+
+:root[data-liquid-glass] .template-start strong em {
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+:root[data-liquid-glass] .template-manage,
+:root[data-liquid-glass] .template-delete {
+  background: transparent;
+  border-left: 1px solid var(--fg-glass-divider);
+}
+
+:root[data-liquid-glass] .template-delete:active {
+  background: rgba(255, 107, 85, 0.14);
+}
+
+:root[data-liquid-glass] .template-launch {
+  border-top: 1px solid rgba(0, 0, 0, 0.10);
+  border-radius: 0;
+  height: 48px;
+  padding: 0 16px;
+}
+
+:root[data-liquid-glass] .template-heading-actions > button {
+  background: var(--fg-glass-surface);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--fg-glass-stroke);
+  box-shadow: var(--fg-glass-specular);
+  border-radius: 14px;
+}
+
+:root[data-liquid-glass] .template-empty {
+  border-radius: var(--fg-glass-r);
+  padding: 14px 16px;
+}
+
+/* ---- PRIMARY PILL BUTTONS ---- */
+:root[data-liquid-glass] .primary,
+:root[data-liquid-glass] .workout-launch .hero-action,
+:root[data-liquid-glass] .block-composer .block-add-set,
+:root[data-liquid-glass] .nt-primary {
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 10px 24px rgba(201, 255, 61, 0.22);
+  transition: transform 180ms cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+:root[data-liquid-glass] .primary:active,
+:root[data-liquid-glass] .nt-primary:active {
+  transform: scale(0.98);
+}
+
+/* ---- ACTIVE WORKOUT ---- */
+:root[data-liquid-glass] .workout-session-bar {
+  background: var(--fg-glass-surface-strong);
+  backdrop-filter: blur(calc(var(--lg-blur) + 4px)) saturate(190%);
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur) + 4px)) saturate(190%);
+  border: 1px solid var(--fg-glass-stroke);
+  border-radius: var(--fg-glass-r);
+  box-shadow: var(--fg-glass-specular), var(--fg-glass-shadow);
+  padding: 8px 10px;
+}
+
+:root[data-liquid-glass] .workout-session-bar > .workout-minimize,
+:root[data-liquid-glass] .workout-session-bar button.workout-session-tools,
+:root[data-liquid-glass] .workout-session-bar button.workout-meta-toggle {
+  background: var(--fg-glass-surface-inset);
+  border: 1px solid var(--fg-glass-stroke);
+  border-radius: 14px;
+}
+
+:root[data-liquid-glass] .workout-summary {
+  border-radius: var(--fg-glass-r);
+  padding: 13px 6px;
+}
+
+:root[data-liquid-glass] .workout-summary div {
+  border-right-color: var(--fg-glass-divider);
+}
+
+:root[data-liquid-glass] .exercise-block {
+  border-radius: var(--fg-glass-r);
+  overflow: hidden;
+}
+
+:root[data-liquid-glass] .exercise-block-head {
+  border-bottom-color: var(--fg-glass-divider);
+}
+
+:root[data-liquid-glass] .exercise-block-head button:not(.block-title) {
+  background: var(--fg-glass-surface-inset);
+  border: 1px solid var(--fg-glass-divider);
+  border-radius: 12px;
+}
+
+:root[data-liquid-glass] .exercise-picker-trigger {
+  border-radius: var(--fg-glass-r);
+  padding: 10px 14px 10px 12px;
+}
+
+:root[data-liquid-glass] .exercise-picker-trigger > span:first-child {
+  border-radius: 12px;
+}
+
+:root[data-liquid-glass] .workout-stack > button.finish-button.workout-finish-bottom {
+  background: var(--fg-glass-surface);
+  backdrop-filter: blur(var(--lg-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(180%);
+  border: 1.5px solid color-mix(in srgb, var(--lime) 55%, var(--fg-glass-stroke));
+  border-radius: 999px;
+  box-shadow: var(--fg-glass-specular), var(--fg-glass-shadow);
+  margin-bottom: 18px;
+}
+
+:root[data-liquid-glass] .focused-workout {
+  padding-bottom: calc(140px + env(safe-area-inset-bottom));
+}
+
+:root[data-liquid-glass] .workout-entry-dock,
+:root[data-liquid-glass] .workout-keypad,
+:root[data-liquid-glass] .exercise-picker-sheet,
+:root[data-liquid-glass] .workout-finish-confirm,
+:root[data-liquid-glass] .nt-sheet {
+  background: var(--fg-glass-surface-strong);
+  backdrop-filter: blur(calc(var(--lg-blur) + 6px)) saturate(200%);
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur) + 6px)) saturate(200%);
+  border-color: var(--fg-glass-stroke);
+  box-shadow: var(--fg-glass-specular), 0 -10px 36px rgba(0, 0, 0, 0.36);
+}
+
+:root[data-liquid-glass] .workout-entry-dock {
+  border-radius: 22px 22px 0 0;
+  border-inline: 1px solid var(--fg-glass-stroke);
+}
+
+:root[data-liquid-glass] .workout-entry-dock input,
+:root[data-liquid-glass] .workout-entry-dock .entry-kind,
+:root[data-liquid-glass] .workout-keypad-grid > button,
+:root[data-liquid-glass] .workout-keypad-plates > div button {
+  background: var(--fg-glass-surface-inset);
+  border: 1px solid var(--fg-glass-divider);
+  border-radius: 12px;
+}
+
+/* ---- HISTORY (ДНЕВНИК) ---- */
+:root[data-liquid-glass] .history-search {
+  border-radius: var(--fg-glass-r-md);
+}
+
+:root[data-liquid-glass] .history-calendar {
+  border-radius: var(--fg-glass-r);
+  padding: 12px 12px 10px;
+}
+
+:root[data-liquid-glass] .history-calendar > header button {
+  background: var(--fg-glass-surface-inset);
+  border: 1px solid var(--fg-glass-divider);
+  border-radius: 12px;
+}
+
+:root[data-liquid-glass] .history-week-strip button {
+  border-radius: 14px;
+}
+
+:root[data-liquid-glass] .history-week-strip button.has-workout {
+  background: var(--fg-glass-surface-inset);
+  border: 1px solid var(--fg-glass-divider);
+}
+
+:root[data-liquid-glass] .history-card {
+  position: relative;
+  border-radius: var(--fg-glass-r);
+  border-left: 1px solid var(--fg-glass-stroke);
+  overflow: hidden;
+}
+
+:root[data-liquid-glass] .history-card::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 14px;
+  bottom: 14px;
+  width: 3.5px;
+  border-radius: 999px;
+  background: var(--workout-color, var(--lime));
+}
+
+:root[data-liquid-glass] .history-card-main {
+  padding-left: 16px;
+}
+
+:root[data-liquid-glass] .history-date {
+  border-right-color: var(--fg-glass-divider);
+}
+
+/* ---- STATS & PROGRESS (ИТОГИ) ---- */
+:root[data-liquid-glass] .pro-free-note {
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--lime) 10%, var(--fg-glass-surface));
+  border-color: color-mix(in srgb, var(--lime) 26%, var(--fg-glass-stroke));
+}
+
+:root[data-liquid-glass] .stats-mode,
+:root[data-liquid-glass] .stats-section-tabs,
+:root[data-liquid-glass] .segmented {
+  background: var(--fg-glass-surface);
+  backdrop-filter: blur(var(--lg-blur)) saturate(185%);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(185%);
+  border: 1px solid var(--fg-glass-stroke);
+  border-radius: 16px;
+  box-shadow: var(--fg-glass-specular), var(--fg-glass-shadow);
+  padding: 4px;
+  gap: 4px;
+}
+
+:root[data-liquid-glass] .stats-mode button,
+:root[data-liquid-glass] .stats-section-tabs button,
+:root[data-liquid-glass] .segmented button {
+  border-radius: 12px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+:root[data-liquid-glass] .stats-mode button.active,
+:root[data-liquid-glass] .stats-section-tabs button.active,
+:root[data-liquid-glass] .segmented button.active {
+  background: var(--fg-glass-active-pill);
+  color: var(--text);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-liquid-glass] .record-search {
+  border-radius: var(--fg-glass-r-md);
+}
+
+:root[data-liquid-glass] .records-panel,
+:root[data-liquid-glass] .weekly-progress-panel,
+:root[data-liquid-glass] .analytics-summary,
+:root[data-liquid-glass] .muscle-distribution-panel,
+:root[data-liquid-glass] .muscle-map-card {
+  border-radius: var(--fg-glass-r);
+  padding: 16px;
+}
+
+/* Keep nested stat tiles subtle so there is zero double-glass */
+:root[data-liquid-glass] .stat-card {
+  background: var(--fg-glass-surface);
+  backdrop-filter: blur(var(--lg-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(180%);
+  border: 1px solid var(--fg-glass-stroke);
+  border-radius: 18px;
+  box-shadow: var(--fg-glass-specular), var(--fg-glass-shadow);
+}
+
+:root[data-liquid-glass] .analytics-summary .stat-card,
+:root[data-liquid-glass] .stats-section .stat-card {
+  background: var(--fg-glass-surface-inset);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: var(--fg-glass-divider);
+  box-shadow: none;
+}
+
+:root[data-liquid-glass] .measurement-summary > div {
+  border-radius: 16px;
+}
+
+:root[data-liquid-glass] .record-row {
+  border-bottom-color: var(--fg-glass-divider);
+}
+
+/* ---- PROFILE: UNIFORM 12px GAPS & MATCHING GLASS CARDS ---- */
+:root[data-liquid-glass] .profile-stack {
+  gap: 12px;
+}
+
+:root[data-liquid-glass] .profile-card {
+  border-radius: var(--fg-glass-r);
+  padding: 15px 16px;
+}
+
+:root[data-liquid-glass] .profile-avatar {
+  background: var(--fg-glass-surface-inset);
+  border: 1px solid var(--fg-glass-stroke);
+  border-radius: 50%;
+  box-shadow: var(--fg-glass-specular);
+}
+
+:root[data-liquid-glass] .tr-mode-switch {
+  border-radius: var(--fg-glass-r);
+  padding: 14px 16px;
+  margin: 0;
+}
+
+:root[data-liquid-glass] .tr-mode-icon {
+  border-radius: 14px;
+}
+
+:root[data-liquid-glass] .tr-mode-switch > i {
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--lg-track);
+}
+
+:root[data-liquid-glass] .glass-entry,
+:root[data-liquid-glass] .subscription-profile {
+  border-radius: var(--fg-glass-r);
+  padding: 14px 16px;
+  min-height: 68px;
+  margin: 0;
+}
+
+:root[data-liquid-glass] .profile-menu {
+  border-radius: var(--fg-glass-r);
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+:root[data-liquid-glass] .profile-menu > button {
+  padding: 15px 16px;
+  min-height: 68px;
+  border-bottom: 1px solid var(--fg-glass-divider);
+}
+
+:root[data-liquid-glass] .profile-menu > button:last-child {
+  border-bottom: 0;
+}
+
+:root[data-liquid-glass] .settings-section {
+  border-radius: var(--fg-glass-r);
+  padding: 16px;
+}
+
+:root[data-liquid-glass] .settings-section :is(input:not([type="checkbox"]):not([type="range"]), select) {
+  background: var(--fg-glass-surface-inset);
+  border: 1px solid var(--fg-glass-divider);
+  border-radius: 12px;
+}
+
+/* ---- FORGEGYM GLISSE CONTROL CARD IN PROFILE (MATCHES NEIGHBORING CARDS 1:1) ---- */
+.glass-glisse-card {
+  border-radius: var(--fg-glass-r, 20px);
+  padding: 15px 16px;
+  display: grid;
+  gap: 13px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: var(--fg-glass-surface, var(--surface));
+  border: 1px solid var(--fg-glass-stroke, var(--line));
+}
+
+.glass-glisse-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.glass-glisse-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.glass-glisse-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.glass-glisse-switch-wrap {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.glass-glisse-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--lime) 14%, transparent);
+  color: var(--lime);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.glass-glisse-title strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.glass-glisse-title small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.glass-glisse-variants {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.glass-glisse-variants > span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.glass-glisse-segmented {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.glass-glisse-segmented :is(.lg-tab, .lg-tab-copy) {
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+@media (max-width: 369px) {
+  .glass-glisse-segmented :is(.lg-tab, .lg-tab-copy) {
+    font-size: 11px;
+  }
+}
+
+/* ---- NUTRITION ---- */
+:root[data-liquid-glass] .nt-summary { border-radius: 22px; }
+:root[data-liquid-glass] .nt-macro { border-radius: 16px; }
+:root[data-liquid-glass] .nt-meal { border-radius: var(--fg-glass-r); }
+:root[data-liquid-glass] .nt-meal li button { border-top-color: var(--fg-glass-divider); }
+:root[data-liquid-glass] .nt-water { border-radius: var(--fg-glass-r); }
+:root[data-liquid-glass] .nt-day { border-radius: 14px; }
+:root[data-liquid-glass] .nt-day.active {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 6px 18px rgba(201, 255, 61, 0.30);
+}
+
+/* ---- FLOATING GLISSE TAB BAR (CENTERED, ZERO OVERFLOW, ZERO DEAD GAP) ---- */
+html.keyboard-open .forge-glisse-nav-wrap {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.forge-glisse-nav-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  padding: 0 10px;
+  pointer-events: none;
+}
+
+.forge-glisse-nav-wrap > * {
+  pointer-events: auto;
+}
+
+.forge-glisse-tabbar {
+  width: fit-content;
+  max-width: 100%;
+  --lg-fill: var(--lime);
+  --lg-foreground: var(--text);
+}
+
+.forge-glisse-tab-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.forge-glisse-tab-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+@media (max-width: 369px) {
+  .forge-glisse-nav-wrap { padding: 0 6px; }
+  .forge-glisse-tab-label { font-size: 9.5px; }
+}
